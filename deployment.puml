@@ -1,0 +1,18 @@
+@startuml
+node "Client Browser" {
+  artifact "Razor UI / JS"
+}
+
+node "Web App (ASP.NET Core)" {
+  component "Controllers"
+  component "Core Services"
+  component "SignalR Hub"
+}
+
+node "Database" {
+  database "SQLite / Postgres"
+}
+
+"Client Browser" --> "Web App (ASP.NET Core)"
+"Web App (ASP.NET Core)" --> "Database"
+@enduml

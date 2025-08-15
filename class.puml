@@ -1,0 +1,81 @@
+@startuml
+class Event {
+  +Id: Guid
+  +Name: string
+  +StartDate: DateTime?
+  +Divisions: List<Division>
+}
+
+class Division {
+  +Id: Guid
+  +EventId: Guid
+  +Name: string
+  +Competitors: List<Competitor>
+  +Matches: List<Match>
+  +BracketRootId: Guid?
+}
+
+class Competitor {
+  +Id: Guid
+  +DivisionId: Guid
+  +DisplayName: string
+}
+
+enum MatchStatus {
+  Pending
+  InProgress
+  Completed
+}
+
+class Match {
+  +Id: Guid
+  +DivisionId: Guid
+  +CompetitorAId: Guid?
+  +CompetitorBId: Guid?
+  +ScoreA: int
+  +ScoreB: int
+  +Status: MatchStatus
+  +Log: List<MatchEvent>
+}
+
+class MatchEvent {
+  +Id: Guid
+  +MatchId: Guid
+  +Timestamp: DateTime
+  +Action: string
+  +Delta: int
+  +Payload: string
+}
+
+class BracketNode {
+  +Id: Guid
+  +DivisionId: Guid
+  +ParentId: Guid?
+  +LeftChildId: Guid?
+  +RightChildId: Guid?
+  +MatchId: Guid?
+}
+
+interface IBracketService {
+  +Generate(div: Division, competitors: List<Competitor>): BracketNode
+  +PropagateWinner(match: Match): void
+}
+
+interface IMatchService {
+  +Start(match: Match): void
+  +Pause(match: Match): void
+  +AddScore(match: Match, side: int, points: int): void
+  +Undo(match: Match): void
+  +End(match: Match): void
+}
+
+Event --> Division
+Division --> Competitor
+Division --> Match
+Division --> BracketNode
+Match --> "0..*" MatchEvent
+BracketNode --> Match
+IBracketService ..> Division
+IBracketService ..> BracketNode
+IMatchService ..> Match
+@enduml

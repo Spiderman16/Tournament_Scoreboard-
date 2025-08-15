@@ -1,0 +1,15 @@
+@startuml
+actor Referee
+participant "Web Controller" as C
+participant "MatchService" as S
+database "DbContext" as DB
+participant "SignalR Hub" as H
+
+Referee -> C : POST /match/{id}/score?side=A&points=1
+C -> S : AddScore(matchId, side, points)
+S -> DB : Load Match + append MatchEvent
+S -> DB : SaveChanges()
+S -> H : NotifyClients(matchId, scoreA, scoreB)
+H -> Referee : UI update
+H -> "Display Client" : UI update
+@enduml

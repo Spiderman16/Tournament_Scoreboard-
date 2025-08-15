@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor Organizer
+actor Referee
+actor Spectator
+
+rectangle "Tournament Scoreboard" {
+  Organizer --> (Create Event)
+  Organizer --> (Import Competitors)
+  Organizer --> (Seed Bracket)
+  Referee --> (Start/Pause Timer)
+  Referee --> (Update Score/Fouls)
+  Referee --> (End Match)
+  Spectator --> (View Live Scores)
+  Organizer --> (Export Results)
+}
+@enduml
